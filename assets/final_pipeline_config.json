@@ -1,0 +1,90 @@
+{
+    "pipeline_version": "YOLO-first Region-Aware Tomato Disease Pipeline",
+    "saved_at": "2026-08-25T14:41:34.450798",
+    "yolo": {
+        "weights": "/content/drive/MyDrive/Tomato_Disease_Project/YOLO_Final/weights/best.pt",
+        "confidence_threshold": 0.55,
+        "nms_iou": 0.7,
+        "image_size": 640,
+        "classes": {
+            "0": "Bacterial Spot",
+            "1": "Early Blight",
+            "2": "Late Blight",
+            "3": "Leaf Mold"
+        }
+    },
+    "region_crop": {
+        "strategy": "context-aware square crop",
+        "context_scale": {
+            "bbox_area_lt_0.01": 2.0,
+            "bbox_area_lt_0.03": 1.6,
+            "otherwise": 1.3
+        },
+        "minimum_context_side_fraction": 0.16
+    },
+    "quality_gate": {
+        "PASS": {
+            "min_side": 96,
+            "min_laplacian_variance": 30,
+            "min_contrast_std": 15
+        },
+        "REVIEW": {
+            "min_side": 64,
+            "min_laplacian_variance": 15,
+            "min_contrast_std": 10
+        }
+    },
+    "iace": {
+        "clahe_clip_limit": 2.0,
+        "clahe_tile_grid": [
+            8,
+            8
+        ],
+        "adaptive_gamma_target_brightness": 0.5,
+        "gamma_min": 0.5,
+        "gamma_max": 2.0
+    },
+    "region_resnet9": {
+        "checkpoint": "/content/drive/MyDrive/Tomato_Disease_Project/Region_ResNet9_Final/resnet9_region_4class_best.pth",
+        "input_size": 256,
+        "num_classes": 4,
+        "classes": {
+            "0": "Bacterial Spot",
+            "1": "Early Blight",
+            "2": "Late Blight",
+            "3": "Leaf Mold"
+        },
+        "best_epoch": 10,
+        "validation_accuracy": 0.7803,
+        "validation_macro_f1": 0.7787,
+        "final_test_accuracy": 0.7918,
+        "final_test_macro_f1": 0.7924
+    },
+    "region_reliability": {
+        "reference_features": "/content/drive/MyDrive/Tomato_Disease_Project/Region_Reliability_Final/region_reference_features.npy",
+        "reference_labels": "/content/drive/MyDrive/Tomato_Disease_Project/Region_Reliability_Final/region_reference_labels.npy",
+        "k": 50,
+        "distance": "euclidean",
+        "normalization": "L2",
+        "threshold": -0.261429816,
+        "below_threshold": "LOW_REGION_SUPPORT_UNCERTAIN",
+        "above_threshold": "SUFFICIENT_REGION_SUPPORT",
+        "validation_auroc": 0.7056,
+        "test_auroc": 0.7071
+    },
+    "whole_image": {
+        "checkpoint": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/resnet9_iace_final.pth",
+        "reference_features": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/deepknn_reference_features.npy",
+        "class_names": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/class_names.json",
+        "k": 50,
+        "threshold": -0.29854142665863037,
+        "num_classes": 5
+    },
+    "decision_logic": {
+        "box_detected": "YOLO -> context crop -> IACE -> Region ResNet9 -> Region DeepKNN reliability",
+        "no_box": "Whole image -> IACE -> Original ResNet9 -> Original DeepKNN",
+        "region_low_support": "UNCERTAIN_REVIEW",
+        "region_supported_agreement": "SUPPORTED_AGREEMENT",
+        "region_supported_disagreement": "SUPPORTED_DISAGREEMENT"
+    }
+}

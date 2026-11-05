@@ -1,0 +1,48 @@
+{
+    "component": "Post-adaptation Region DeepKNN Reliability Gate",
+    "intended_role": "region reliability / low-support indicator",
+    "not_intended_as": "universal hard OOD detector",
+    "embedding_model": "Region-Specific ResNet9 4-class",
+    "embedding_dimension": 512,
+    "reference_samples": 3600,
+    "normalization": "L2",
+    "distance": "Euclidean",
+    "k": 50,
+    "score_definition": "negative mean Euclidean distance to k nearest reference embeddings",
+    "higher_score_meaning": "higher region support / more ID-like",
+    "validation_threshold": {
+        "method": "Youden-J",
+        "value": -0.2614298164844513,
+        "decision_semantics": {
+            "score_gte_threshold": "SUFFICIENT_REGION_SUPPORT",
+            "score_lt_threshold": "LOW_REGION_SUPPORT_UNCERTAIN"
+        }
+    },
+    "validation_performance": {
+        "near_ood_auroc": 0.7055645050907061,
+        "id_retention": 0.7379576107899807,
+        "ood_rejection": 0.5890710382513661,
+        "accepted_id_accuracy": 0.835509138381201,
+        "wrong_prediction_capture_rate": 0.4473684210526316
+    },
+    "pre_adaptation_comparison": {
+        "classification_accuracy": 0.4701,
+        "deepknn_auroc": 0.6463
+    },
+    "post_adaptation": {
+        "classification_accuracy": 0.7803,
+        "classification_macro_f1": 0.7787,
+        "deepknn_auroc": 0.7055645050907061
+    },
+    "test_used_for_selection": false,
+    "important_note": "The DeepKNN score is retained as a reliability signal. A score below the validation-derived threshold should be reported as LOW SUPPORT / UNCERTAIN, not automatically interpreted as proof that the sample belongs to an unknown disease class.",
+    "files": {
+        "reference_features": "region_reference_features.npy",
+        "reference_labels": "region_reference_labels.npy",
+        "reference_metadata": "region_reference_metadata.json"
+    },
+    "sha256": {
+        "reference_features": "79749c7e541cf6bf20950597e6c5b8cff7a6de7902c2247882859908103ddb58",
+        "reference_labels": "c9fcb5a63a5f67f9eb5fd8d739a1bf277fd3c78ec38f338ed89f7a24a7926490"
+    }
+}

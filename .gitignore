@@ -1,0 +1,17 @@
+# Python Cache & Env
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+venv/
+ENV/
+
+# Large Model Weights & Data Files (GitHub 100MB limit)
+assets/*.pth
+assets/*.pt
+assets/*.npy
+
+# Temporary files
+static/*
+!static/.gitkeep

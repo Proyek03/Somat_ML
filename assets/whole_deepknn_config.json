@@ -1,0 +1,17 @@
+{
+    "classifier": "IACE-Augmented ResNet9",
+    "ood_method": "DeepKNN",
+    "reference_samples": 9281,
+    "feature_dimension": 512,
+    "k": 50,
+    "threshold": -0.29854142665863037,
+    "feature_normalization": "L2",
+    "gradcam_target_layer": "res2",
+    "class_names": [
+        "Tomato___Bacterial_spot",
+        "Tomato___Early_blight",
+        "Tomato___Late_blight",
+        "Tomato___Leaf_Mold",
+        "Tomato___healthy"
+    ]
+}

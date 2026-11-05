@@ -1,0 +1,138 @@
+{
+    "base_dir": "/content/drive/MyDrive/Tomato_Disease_Project",
+    "required_assets": {
+        "YOLO best.pt": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/YOLO_Final/weights/best.pt",
+            "size": 6258474
+        },
+        "Region ResNet9 model": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Region_ResNet9_Final/resnet9_region_4class_best.pth",
+            "size": 26327861
+        },
+        "Region ResNet9 config": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Region_ResNet9_Final/region_resnet9_config.json",
+            "size": 1019
+        },
+        "Region reference features": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Region_Reliability_Final/region_reference_features.npy",
+            "size": 7372928
+        },
+        "Region reference labels": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Region_Reliability_Final/region_reference_labels.npy",
+            "size": 28928
+        },
+        "Region reference metadata": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Region_Reliability_Final/region_reference_metadata.json",
+            "size": 947000
+        },
+        "Region reliability config": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Region_Reliability_Final/region_reliability_config.json",
+            "size": 2110
+        },
+        "Whole-image ResNet9": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/resnet9_iace_final.pth",
+            "size": 26329333
+        },
+        "Whole-image DeepKNN reference": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/deepknn_reference_features.npy",
+            "size": 19007616
+        },
+        "Whole-image DeepKNN config": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/deepknn_config.json",
+            "size": 444
+        },
+        "Whole-image class names": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/class_names.json",
+            "size": 140
+        },
+        "Final pipeline config": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Pipeline_Snapshot/final_pipeline_config.json",
+            "size": 3248
+        }
+    },
+    "recommended_assets": {
+        "Final Region TEST result": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Test_Evaluation/12_7A_region_resnet9_gtbox_test.json",
+            "size": 2500
+        },
+        "Final Reliability TEST result": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Test_Evaluation/12_7B_region_reliability_test.json",
+            "size": 2472
+        },
+        "Stage-1 training history": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Pipeline_Snapshot/region_resnet9_stage1_history.csv",
+            "size": 433
+        },
+        "Stage-2 training history": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Pipeline_Snapshot/region_resnet9_stage2_history.csv",
+            "size": 2008
+        },
+        "Final Region TEST predictions": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Pipeline_Snapshot/final_region_test_predictions.csv",
+            "size": 96442
+        },
+        "Final Near-OOD TEST scores": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Pipeline_Snapshot/final_near_ood_test_scores.csv",
+            "size": 34595
+        },
+        "Integration diagnostic": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Final_Pipeline_Snapshot/final_integration_diagnostic.json",
+            "size": 480923
+        },
+        "Region split manifest CSV": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Dataset_Backup/PlantTom/region_deepknn_split_manifest.csv",
+            "size": 1036764
+        },
+        "Region split manifest JSON": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Dataset_Backup/PlantTom/region_deepknn_split_manifest.json",
+            "size": 2004
+        }
+    },
+    "optional_assets": {
+        "Reconstructed 4-class dataset archive": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Dataset_Backup/PlantTom/PlantTom_4Class_Clean_RegionDeepKNN.tar.gz",
+            "size": 232400205
+        },
+        "Original PlantTom 8-class archive": {
+            "exists": true,
+            "path": "/content/drive/MyDrive/Tomato_Disease_Project/Dataset_Backup/PlantTom/PlantTom_8Class_Original.tar.gz",
+            "size": 520378803
+        }
+    },
+    "missing_required": [],
+    "checks": {
+        "numpy_integrity": true,
+        "json_integrity": true,
+        "frozen_parameters": true,
+        "model_file_integrity": true
+    },
+    "sha256": {
+        "YOLO best.pt": "84d002ee41608cd849284df5dd6dd10a10a582f1e9801a7bc0d55d8c395f59ba",
+        "Region ResNet9": "dd8a9ac50d4e91432850ac10cf475cbebfcf6d19afb26e20e8f9ff511bc5651a",
+        "Region reference features": "79749c7e541cf6bf20950597e6c5b8cff7a6de7902c2247882859908103ddb58",
+        "Whole ResNet9": "7714abdbaebe140c138e449c126aaf3d68c4be2e8da9264a1ef69f3ffe5dde90",
+        "Whole reference features": "368707a958de130fdcd2f50936a78fb15709c4dbb7cce5486a64f2b5cd95c261"
+    }
+}
