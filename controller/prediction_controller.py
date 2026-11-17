@@ -1,8 +1,55 @@
 import io
+import time
 import base64
 from collections import Counter
+import cv2
+import numpy as np
 from PIL import Image, ImageDraw
 from fastapi import UploadFile, HTTPException
+
+def is_likely_tomato_plant(image_pil: Image.Image) -> tuple:
+    """
+    Memeriksa proporsi jaringan daun tanaman tomat (hijau klorofil + cokelat nekrotik kering).
+    Menolak seketika objek non-daun (Prabowo, kantor, perabot, logo) sebelum menyentuh model.
+    """
+    try:
+        img_np = np.array(image_pil)
+        if img_np.ndim != 3 or img_np.shape[2] < 3:
+            return False, 0.0
+        h, w = img_np.shape[:2]
+        total_pixels = float(h * w)
+        if total_pixels == 0:
+            return False, 0.0
+
+        hsv = cv2.cvtColor(img_np, cv2.COLOR_RGB2HSV)
+        
+        # 1. Mask Daun Hijau Segar
+        mask_green = cv2.inRange(hsv, np.array([25, 25, 25]), np.array([85, 255, 255]))
+        # 2. Mask Daun Kering / Nekrotik Cokelat
+        mask_brown = cv2.inRange(hsv, np.array([12, 30, 25]), np.array([25, 255, 200]))
+        
+        r_green = float(np.count_nonzero(mask_green)) / total_pixels
+        r_brown = float(np.count_nonzero(mask_brown)) / total_pixels
+        combined_ratio = r_green + r_brown
+
+        # Harus ada klorofil hijau minimal (> 2.0%)
+        if r_green < 0.02:
+            return False, combined_ratio
+
+        # Kontur daun hijau terbesar harus minimal 1.0% luas citra
+        num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(mask_green)
+        max_green_blob = 0
+        if num_labels > 1:
+            max_green_blob = np.max(stats[1:, cv2.CC_STAT_AREA]) if len(stats) > 1 else 0
+        max_green_ratio = float(max_green_blob) / total_pixels
+        if max_green_ratio < 0.01:
+            return False, combined_ratio
+
+        # Ambang batas minimal total jaringan daun (5%)
+        return (combined_ratio >= 0.05), combined_ratio
+    except Exception as e:
+        print(f"[WARN] is_likely_tomato_plant error: {e}")
+        return True, 1.0
 
 def pil_to_base64(img: Image.Image, format: str = "JPEG", quality: int = 85, max_dim: int = 0) -> str:
     """Konversi PIL Image ke base64 Data URL, opsional resize jika terlalu besar."""
@@ -23,12 +70,12 @@ def pil_to_base64(img: Image.Image, format: str = "JPEG", quality: int = 85, max
 
 def status_color(status: str) -> str:
     mapping = {
-        "SUPPORTED_AGREEMENT": "#18a558",        # Hijau
-        "SUPPORTED_DISAGREEMENT": "#f39c12",     # Oranye
-        "LOW_REGION_SUPPORT_UNCERTAIN": "#e67e22", # Oranye tua
-        "LOW_QUALITY": "#c0392b"                 # Merah
+        "SUPPORTED_AGREEMENT": "#00855d",        # Hijau terverifikasi
+        "SUPPORTED_DISAGREEMENT": "#d97706",     # Amber / oranye perlu cek
+        "LOW_REGION_SUPPORT_UNCERTAIN": "#d97706", # Amber / oranye perlu cek
+        "LOW_QUALITY": "#73777f"                 # Abu-abu
     }
-    return mapping.get(status, "#3498db")
+    return mapping.get(status, "#d97706")
 
 def farmer_status_short(status: str) -> str:
     mapping = {
@@ -86,7 +133,35 @@ class PredictionController:
             raise HTTPException(status_code=400, detail="Empty file uploaded")
 
         try:
+            start_time = time.perf_counter()
             image_pil = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+
+            # Plant Tissue Gate: Tolak foto non-tanaman (Prabowo, kantor, logo, perabot)
+            is_plant, plant_ratio = is_likely_tomato_plant(image_pil)
+            if not is_plant:
+                overview_b64 = pil_to_base64(image_pil, quality=85, max_dim=1200)
+                return {
+                    "branch": "NO_BOX",
+                    "num_regions_found": 0,
+                    "num_eligible_regions": 0,
+                    "num_sufficient_support": 0,
+                    "accepted_count": 0,
+                    "review_count": 0,
+                    "inference_seconds": round(time.perf_counter() - start_time, 3),
+                    "overall_status": "REJECTED_NON_PLANT",
+                    "final_diagnosis": None,
+                    "overview_image": overview_b64,
+                    "gradcam_overlay": None,
+                    "regions": [],
+                    "whole_image": {
+                        "status": "REJECTED_NON_PLANT",
+                        "decision": "NON_PLANT_REJECTED",
+                        "candidate_diagnosis": None,
+                        "plant_ratio": round(plant_ratio * 100, 2),
+                        "message": "Foto tidak teridentifikasi sebagai daun tanaman tomat."
+                    }
+                }
+
             raw_result = self.pipeline.predict(image_bytes)
 
             branch = raw_result.get("branch", "NO_BOX")
@@ -216,8 +291,8 @@ class PredictionController:
                     "num_regions_found": 0,
                     "num_eligible_regions": 0,
                     "num_sufficient_support": 0,
-                    "accepted_count": 1 if status == "KNOWN" else 0,
-                    "review_count": 1 if status != "KNOWN" else 0,
+                    "accepted_count": 0,
+                    "review_count": 0,
                     "inference_seconds": round(inference_seconds, 3),
                     "overall_status": status,
                     "final_diagnosis": final_diagnosis,
