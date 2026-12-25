@@ -66,7 +66,7 @@
         "k": 50,
         "distance": "euclidean",
         "normalization": "L2",
-        "threshold": -0.261429816,
+        "threshold": -0.3032350807,
         "below_threshold": "LOW_REGION_SUPPORT_UNCERTAIN",
         "above_threshold": "SUFFICIENT_REGION_SUPPORT",
         "validation_auroc": 0.7056,
@@ -77,7 +77,7 @@
         "reference_features": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/deepknn_reference_features.npy",
         "class_names": "/content/drive/MyDrive/Tomato_Disease_Project/OOD_Final/class_names.json",
         "k": 50,
-        "threshold": -0.29854142665863037,
+        "threshold": -0.2797076696,
         "num_classes": 5
     },
     "decision_logic": {

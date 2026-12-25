@@ -1,10 +1,10 @@
 {
     "classifier": "IACE-Augmented ResNet9",
     "ood_method": "DeepKNN",
-    "reference_samples": 9281,
+    "reference_samples": 6448,
     "feature_dimension": 512,
     "k": 50,
-    "threshold": -0.29854142665863037,
+    "threshold": -0.27970766961574556,
     "feature_normalization": "L2",
     "gradcam_target_layer": "res2",
     "class_names": [

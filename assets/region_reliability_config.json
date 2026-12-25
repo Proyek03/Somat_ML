@@ -4,15 +4,15 @@
     "not_intended_as": "universal hard OOD detector",
     "embedding_model": "Region-Specific ResNet9 4-class",
     "embedding_dimension": 512,
-    "reference_samples": 3600,
+    "reference_samples": 2894,
     "normalization": "L2",
     "distance": "Euclidean",
     "k": 50,
     "score_definition": "negative mean Euclidean distance to k nearest reference embeddings",
     "higher_score_meaning": "higher region support / more ID-like",
     "validation_threshold": {
-        "method": "Youden-J",
-        "value": -0.2614298164844513,
+        "method": "5th percentile ID calibration",
+        "value": -0.3032350806593895,
         "decision_semantics": {
             "score_gte_threshold": "SUFFICIENT_REGION_SUPPORT",
             "score_lt_threshold": "LOW_REGION_SUPPORT_UNCERTAIN"
@@ -42,7 +42,7 @@
         "reference_metadata": "region_reference_metadata.json"
     },
     "sha256": {
-        "reference_features": "79749c7e541cf6bf20950597e6c5b8cff7a6de7902c2247882859908103ddb58",
-        "reference_labels": "c9fcb5a63a5f67f9eb5fd8d739a1bf277fd3c78ec38f338ed89f7a24a7926490"
+        "reference_features": "f573e0b602267ce5cab20d104f541fd1197782c96e326157ddcd5d63138f8141",
+        "reference_labels": "1489071d184e0154e1951564032d847da95db4b150c180908861e63d3e693166"
     }
 }

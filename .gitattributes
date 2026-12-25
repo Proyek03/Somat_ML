@@ -1,0 +1,3 @@
+# Runtime manifest hashes raw bytes; preserve LF on Windows.
+/assets/*.json text eol=lf
+/pkg/pipeline/tomato_pipeline.py text eol=lf

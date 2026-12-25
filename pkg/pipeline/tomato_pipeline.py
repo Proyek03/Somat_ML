@@ -607,12 +607,12 @@ class TomatoDiseasePipeline:
 
 
         assert self.region_reference.shape == (
-            3600,
+            2894,
             512
         )
 
         assert self.whole_reference.shape == (
-            9281,
+            6448,
             512
         )
 

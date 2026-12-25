@@ -15,3 +15,5 @@ assets/*.npy
 # Temporary files
 static/*
 !static/.gitkeep
+
+.agents

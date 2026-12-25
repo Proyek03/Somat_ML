@@ -12,9 +12,9 @@
         "yolo_iou": 0.7,
         "yolo_imgsz": 640,
         "region_k": 50,
-        "region_threshold": -0.261429816,
+        "region_threshold": -0.3032350807,
         "whole_k": 50,
-        "whole_threshold": -0.29854142665863037
+        "whole_threshold": -0.2797076696
     },
     "environment": {
         "python": "3.13.15",
@@ -40,31 +40,31 @@
             "size_bytes": 1019
         },
         "region_reference_features.npy": {
-            "sha256": "79749c7e541cf6bf20950597e6c5b8cff7a6de7902c2247882859908103ddb58",
-            "size_bytes": 7372928
+            "sha256": "f573e0b602267ce5cab20d104f541fd1197782c96e326157ddcd5d63138f8141",
+            "size_bytes": 5927040
         },
         "region_reference_labels.npy": {
-            "sha256": "c9fcb5a63a5f67f9eb5fd8d739a1bf277fd3c78ec38f338ed89f7a24a7926490",
-            "size_bytes": 28928
+            "sha256": "1489071d184e015456c68525b2957c70c203fe95a7bc08c457559d22550dfbfa",
+            "size_bytes": 23280
         },
         "region_reference_metadata.json": {
             "sha256": "ee56a3c2eecbf861ac089bc4a11172d77dbd33edc6c584e38e51f3f0b47baffd",
             "size_bytes": 947000
         },
         "region_reliability_config.json": {
-            "sha256": "495b7db1ed158f54f7bf581e50b2ad34b11016dcf4d98fbe0d0f9065439ad346",
-            "size_bytes": 2110
+            "sha256": "46020b41437841553ecad09da4a78f59152c73be86a55494405e47aaa4855732",
+            "size_bytes": 2131
         },
         "whole_resnet9.pth": {
             "sha256": "7714abdbaebe140c138e449c126aaf3d68c4be2e8da9264a1ef69f3ffe5dde90",
             "size_bytes": 26329333
         },
         "whole_reference_features.npy": {
-            "sha256": "368707a958de130fdcd2f50936a78fb15709c4dbb7cce5486a64f2b5cd95c261",
-            "size_bytes": 19007616
+            "sha256": "b8dd72d1f7a38a543e57283a2f83ba79be76eb632ed951c2ee2a6822d7c47777",
+            "size_bytes": 13205632
         },
         "whole_deepknn_config.json": {
-            "sha256": "1014c6b84225e141b4b44c928c4d2c0be41793f3d3cc40e54d86d4409205ade1",
+            "sha256": "8df4803e9a4f312c8760e06c26e6ba173311f459b2b71b0d83598ab8e652eb97",
             "size_bytes": 444
         },
         "whole_class_names.json": {
@@ -72,8 +72,8 @@
             "size_bytes": 140
         },
         "final_pipeline_config.json": {
-            "sha256": "6ac0724ad5a037e30256277aaf2e1e2213a6cb01f20f81b700287b162a0a0030",
-            "size_bytes": 3248
+            "sha256": "0b916e128783b12eb3e76739faa80d8b92b70b4b7e866962c4e3df3f4823b04a",
+            "size_bytes": 3242
         },
         "fase12_final_drive_asset_audit.json": {
             "sha256": "febe2c753b26c66c883964c15a4fbcdd31722ed6deb1b78df090ad931c2a2d9b",
@@ -82,6 +82,6 @@
     },
     "module": {
         "filename": "tomato_pipeline.py",
-        "sha256": "22c837da063f71ca3b2ec856edfb66fc097f0fe6e014a98a421db75fa3637dc9"
+        "sha256": "665e71b56fe50a15cebf8c5767b3b9d8751dba58468942ef2b4cc71fc8e72f93"
     }
 }
